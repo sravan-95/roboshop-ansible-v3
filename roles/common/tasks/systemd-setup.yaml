@@ -1,0 +1,9 @@
+- name: copy {{ component }} service
+  ansible.builtin.template:
+   src: {{ component }}.service
+   dest: /etc/systemd/system/{{ component }}.service
+
+- name: daemon reload
+  systemd_service:
+   name: {{ component }}
+   daemon_reload: true

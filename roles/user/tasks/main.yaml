@@ -1,0 +1,20 @@
+- name: nodejs setup
+  import_role:
+   name: common
+   tasks_from: nodejs
+
+- name: app setup
+  import_role:
+   name: common
+   tasks_from: appsetup
+
+- name: systemd setup
+  import_role:
+   name: common
+   tasks_from: systemd-setup
+
+- name: enable and restart user
+  service:
+   name: user
+   state: restarted
+   enabled: yes
